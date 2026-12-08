@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOR 401 단어 연습 · Vocabulary Practice</title>
+<style>
+:root{
+  --bg:#fff7ec; --card:#fff; --ink:#3a2530; --muted:#8a6f78; --line:#f1dfd2;
+  --red:#e8424f; --red-soft:#ffe4e6; --green:#2b9a66; --green-soft:#ddf5e8;
+  --gold:#f5b72e; --gold-soft:#fff2cc; --blue:#4a9bef; --blue-soft:#e1efff;
+  --pink:#ff7fa8; --purple:#9b6bdf;
+  --accent:var(--red); --accent-soft:var(--red-soft);
+  --good:var(--green); --good-soft:var(--green-soft); --bad:var(--red); --bad-soft:var(--red-soft);
+  --shadow:0 6px 0 rgba(160,90,70,.10), 0 10px 24px rgba(160,90,70,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(circle at 20px 20px, rgba(232,66,79,.10) 2.5px, transparent 3px) 0 0/44px 44px,
+    radial-gradient(circle at 42px 42px, rgba(43,154,102,.10) 2.5px, transparent 3px) 0 0/44px 44px,
+    var(--bg);
+  font-family:"Jua","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.45}
+.ico{width:1em;height:1em;vertical-align:-.15em}
+
+/* header */
+header{position:relative;background:linear-gradient(135deg,#1e7a50 0%,#2b9a66 55%,#36ad78 100%);color:#fff;padding-bottom:26px}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;
+  background:radial-gradient(circle,#fff 1.4px,transparent 2px) 0 0/26px 26px,radial-gradient(circle,#fff 1px,transparent 1.6px) 13px 13px/26px 26px}
+.lights{position:absolute;left:0;right:0;bottom:0;height:30px;overflow:hidden;pointer-events:none}
+.lights svg{display:block;width:100%;height:30px}
+.bulb{animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.45}}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px;position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0 10px;flex-wrap:wrap}
+.brand{margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand .logo{width:52px;height:52px;flex:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+.brand b{display:block;font-size:23px;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.brand small{display:block;font-weight:600;font-size:12.5px;color:#e6fff1}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;padding:8px 15px;border-radius:999px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .15s}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{color:#fff;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.tab.on[data-m=cards]{background:var(--red)} .tab.on[data-m=learn]{background:var(--gold);color:#5a3a00}
+.tab.on[data-m=match]{background:var(--blue)} .tab.on[data-m=list]{background:var(--purple)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:6px 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid rgba(255,255,255,.75);background:#fff;border-radius:12px;padding:5px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.chip.on{color:#fff;border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.chip.on:nth-child(6n+1){background:var(--red)} .chip.on:nth-child(6n+2){background:var(--gold);color:#5a3a00}
+.chip.on:nth-child(6n+3){background:var(--blue)} .chip.on:nth-child(6n+4){background:var(--pink)}
+.chip.on:nth-child(6n+5){background:var(--purple)} .chip.on:nth-child(6n){background:#ff9640}
+select{font:inherit;font-size:14px;font-weight:700;padding:6px 10px;border-radius:12px;border:2px solid #fff;background:#fff;color:var(--ink)}
+.bar label{font-size:14px;font-weight:700;color:#fff}
+.count{font-size:13px;color:#fff;margin-left:auto;background:rgba(0,0,0,.15);padding:3px 10px;border-radius:99px}
+main{padding:26px 18px 50px;position:relative}
+
+/* buttons */
+.btn{border:none;background:var(--red);color:#fff;font:inherit;font-weight:800;padding:11px 20px;border-radius:14px;cursor:pointer;font-size:15.5px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.iconbtn{border:2px solid var(--line);background:#fff;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--line)}
+.iconbtn:hover{border-color:var(--gold)}
+
+/* flip cards: candy-cane border */
+.scene{perspective:1400px;cursor:pointer;user-select:none}
+.flip{position:relative;height:350px;transition:transform .5s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.back{transform:rotateX(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;box-shadow:var(--shadow);border:10px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px) border-box;
+  backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+.face.b{transform:rotateX(180deg);
+  background:linear-gradient(#fffdf6,#fffdf6) padding-box,repeating-linear-gradient(45deg,var(--green) 0 14px,#fff 14px 28px) border-box}
+.face .deco{position:absolute;width:54px;height:54px;pointer-events:none}
+.face .deco.tl{top:10px;left:12px;transform:rotate(-10deg)} .face .deco.br{bottom:10px;right:12px;transform:rotate(8deg)}
+.face .big{font-size:46px;font-weight:900;word-break:keep-all;color:var(--ink)}
+.face .mid{font-size:25px;font-weight:700;word-break:keep-all}
+.face .def{font-size:17.5px;color:var(--muted);margin-top:14px;word-break:keep-all;max-width:600px;background:var(--gold-soft);padding:6px 14px;border-radius:12px}
+.face .hint{position:absolute;bottom:14px;font-size:12.5px;color:var(--muted)}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.prog{font-weight:900;min-width:84px;text-align:center;background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 12px}
+.sort{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.sort .btn.k{background:var(--green)} .sort .btn.u{background:var(--red)}
+.tally{display:flex;gap:18px;justify-content:center;margin-top:12px;font-size:14px;color:var(--muted);font-weight:700}
+.keys{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+
+/* panels */
+.panel{position:relative;background:var(--card);border:3px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:28px}
+.panel .corner{position:absolute;width:58px;height:58px;top:-26px;right:18px;pointer-events:none}
+.qmeta{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.meter{height:14px;background:var(--red-soft);border-radius:99px;overflow:hidden;margin-bottom:22px;border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.meter i{display:block;height:100%;transition:width .3s;
+  background:repeating-linear-gradient(45deg,var(--red) 0 10px,#ff7b86 10px 20px)}
+.prompt{font-size:34px;font-weight:900;margin:6px 0 4px;word-break:keep-all}
+.prompt.small{font-size:21px;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;text-align:left;font:inherit;font-size:16.5px;font-weight:600;cursor:pointer;color:var(--ink);word-break:keep-all;transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold)}
+.opt .n{display:inline-block;width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;text-align:center;line-height:26px;margin-right:9px;font-weight:900}
+.opt:nth-child(1) .n{background:var(--red)} .opt:nth-child(2) .n{background:var(--green)}
+.opt:nth-child(3) .n{background:var(--gold)} .opt:nth-child(4) .n{background:var(--blue)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.no{border-color:var(--red);background:var(--red-soft)}
+.feedback{margin-top:16px;min-height:24px;font-weight:800;font-size:17px}
+.feedback.ok{color:var(--green)} .feedback.no{color:var(--red)}
+.feedback .d{display:block;font-weight:600;color:var(--muted);font-size:14px;margin-top:4px}
+.done{text-align:center}
+.done h2{margin:6px 0;font-size:28px}
+.done .art{width:110px;height:110px;margin:0 auto 4px;display:block}
+.missed{margin:16px auto 0;text-align:left;max-width:560px}
+.missed div{padding:8px 0;border-bottom:2px dashed var(--line);display:flex;gap:12px}
+.missed b{min-width:120px}
+
+/* match */
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 16px}
+.timer{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{border:3px solid transparent;border-radius:16px;min-height:100px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;
+  cursor:pointer;font-size:15px;font-weight:600;word-break:keep-all;transition:opacity .25s,transform .25s;user-select:none;box-shadow:0 4px 0 rgba(0,0,0,.07)}
+.tile:nth-child(6n+1){background:var(--red-soft)} .tile:nth-child(6n+2){background:var(--green-soft)}
+.tile:nth-child(6n+3){background:var(--gold-soft)} .tile:nth-child(6n+4){background:var(--blue-soft)}
+.tile:nth-child(6n+5){background:#ffe6f0} .tile:nth-child(6n){background:#efe6ff}
+.tile:hover{transform:translateY(-2px)}
+.tile.ko{font-size:20px;font-weight:900}
+.tile.sel{border-color:var(--ink);transform:scale(1.04)}
+.tile.wrong{border-color:var(--red);background:#fff;animation:shake .3s}
+.tile.gone{opacity:0;transform:scale(.6) rotate(10deg);pointer-events:none}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.best{font-size:13px;color:var(--muted);font-weight:600}
+
+/* list */
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:3px solid var(--line)}
+td,th{padding:11px 12px;border-bottom:2px dashed var(--line);text-align:left;vertical-align:top;font-size:14.5px}
+tbody tr:nth-child(even){background:#fffaf3}
+tbody tr:last-child td{border-bottom:none}
+th{background:var(--green);color:#fff;font-size:13px;letter-spacing:.03em;border-bottom:none}
+td.k{font-weight:900;font-size:16.5px;white-space:nowrap;color:var(--red)}
+td[data-c="3"]{color:var(--muted)}
+.star{cursor:pointer;color:#e7d6c9;font-size:19px;background:none;border:none}
+.star.on{color:var(--gold);text-shadow:0 0 6px rgba(245,183,46,.6)}
+
+/* snow + side art */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.snow i{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px rgba(120,160,200,.9);font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.side{position:fixed;bottom:0;width:120px;pointer-events:none;z-index:1}
+.side.l{left:8px} .side.r{right:8px}
+@media (max-width:1150px){.side{display:none}}
+@media (prefers-reduced-motion:reduce){.snow,.bulb{display:none;animation:none}}
+
+footer{text-align:center;font-size:12.5px;color:var(--muted);padding:10px 20px 28px}
+footer .row{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
+footer .row svg{width:34px;height:34px}
+@media (max-width:640px){
+  .brand b{font-size:20px} .brand .logo{width:44px;height:44px}
+  .face .big{font-size:34px} .flip{height:310px} .face .deco{width:40px;height:40px}
+  .opts{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .tile{min-height:86px;font-size:13.5px} .tile.ko{font-size:16px}
+  th.d,td[data-c="3"]{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="tree" viewBox="0 0 64 64">
+      <rect x="28" y="50" width="8" height="9" rx="2" fill="#8a5a3c"/>
+      <path d="M32 8 L50 30 H41 L54 46 H10 L23 30 H14 Z" fill="#2b9a66" stroke="#1e7a50" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M19 38 Q32 44 46 36" stroke="#f5b72e" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+      <circle cx="26" cy="27" r="2.6" fill="#e8424f"/><circle cx="38" cy="31" r="2.6" fill="#4a9bef"/>
+      <circle cx="21" cy="42" r="2.6" fill="#ff7fa8"/><circle cx="43" cy="42" r="2.6" fill="#f5b72e"/><circle cx="32" cy="38" r="2.6" fill="#9b6bdf"/>
+      <path d="M32 2 l2.4 5 5.4.6-4 3.7 1.1 5.3L32 14l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#f5b72e" stroke="#e09a00" stroke-width="1"/>
+    </symbol>
+    <symbol id="gift" viewBox="0 0 64 64">
+      <rect x="10" y="26" width="44" height="30" rx="4" fill="#e8424f"/>
+      <rect x="7" y="18" width="50" height="11" rx="3" fill="#ff6b77"/>
+      <rect x="28" y="18" width="8" height="38" fill="#f5b72e"/>
+      <path d="M32 18 C22 6 12 12 20 18 Z M32 18 C42 6 52 12 44 18 Z" fill="#f5b72e" stroke="#e09a00" stroke-width="1.5"/>
+      <circle cx="18" cy="38" r="2" fill="#fff" opacity=".7"/><circle cx="46" cy="46" r="2" fill="#fff" opacity=".7"/>
+    </symbol>
+    <symbol id="snowman" viewBox="0 0 64 64">
+      <circle cx="32" cy="44" r="15" fill="#fff" stroke="#bcd3ea" stroke-width="2"/>
+      <circle cx="32" cy="22" r="11" fill="#fff" stroke="#bcd3ea" stroke-width="2"/>
+      <rect x="22" y="4" width="20" height="9" rx="2" fill="#3a2530"/><rect x="18" y="12" width="28" height="3.5" rx="1.5" fill="#3a2530"/>
+      <rect x="22" y="9.5" width="20" height="2.5" fill="#e8424f"/>
+      <circle cx="28" cy="20" r="1.7" fill="#3a2530"/><circle cx="36" cy="20" r="1.7" fill="#3a2530"/>
+      <path d="M31 24 L41 26 L31 27 Z" fill="#ff9640"/>
+      <circle cx="25" cy="25" r="2" fill="#ffb3c6"/><circle cx="39" cy="25" r="2" fill="#ffb3c6"/>
+      <path d="M21 32 Q32 37 43 32 L44 36 Q32 41 20 36 Z" fill="#2b9a66"/><rect x="38" y="34" width="5" height="11" rx="2" fill="#2b9a66"/>
+      <circle cx="32" cy="42" r="1.8" fill="#3a2530"/><circle cx="32" cy="49" r="1.8" fill="#3a2530"/>
+    </symbol>
+    <symbol id="ornament" viewBox="0 0 64 64">
+      <path d="M32 4 v8" stroke="#b9a08f" stroke-width="2"/>
+      <rect x="26" y="11" width="12" height="7" rx="2" fill="#f5b72e"/>
+      <circle cx="32" cy="38" r="21" fill="#4a9bef"/>
+      <path d="M12 34 Q32 26 52 34 V40 Q32 32 12 40 Z" fill="#fff" opacity=".9"/>
+      <circle cx="20" cy="46" r="2.4" fill="#fff"/><circle cx="32" cy="50" r="2.4" fill="#fff"/><circle cx="44" cy="46" r="2.4" fill="#fff"/>
+      <ellipse cx="24" cy="28" rx="4" ry="2.5" fill="#fff" opacity=".6" transform="rotate(-30 24 28)"/>
+    </symbol>
+    <symbol id="cane" viewBox="0 0 64 64">
+      <path d="M40 58 V22 a10 10 0 0 0 -20 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+      <path d="M40 58 V22 a10 10 0 0 0 -20 0" fill="none" stroke="#e8424f" stroke-width="9" stroke-linecap="round" stroke-dasharray="5 5"/>
+      <path d="M40 58 V22 a10 10 0 0 0 -20 0" fill="none" stroke="#c9303c" stroke-width="9" stroke-opacity=".15" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ginger" viewBox="0 0 64 64">
+      <path d="M32 6 a9 9 0 0 1 9 9 a9 9 0 0 1 -3 6.5 h10 a5 5 0 0 1 0 10 h-7 v6 l7 12 a5 5 0 0 1 -9 5 l-7 -10 l-7 10 a5 5 0 0 1 -9 -5 l7 -12 v-6 h-7 a5 5 0 0 1 0 -10 h10 a9 9 0 0 1 -3 -6.5 a9 9 0 0 1 9 -9z" fill="#c9844f" stroke="#a5653a" stroke-width="1.5"/>
+      <circle cx="28.5" cy="14" r="1.5" fill="#3a2530"/><circle cx="35.5" cy="14" r="1.5" fill="#3a2530"/>
+      <path d="M28 18 Q32 21 36 18" stroke="#3a2530" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M18 26.5 q2 -2 4 0 M42 26.5 q2 -2 4 0" stroke="#fff" stroke-width="1.6" fill="none"/>
+      <circle cx="32" cy="29" r="2" fill="#e8424f"/><circle cx="32" cy="35" r="2" fill="#2b9a66"/>
+      <path d="M41 26 l0 0" />
+    </symbol>
+    <symbol id="star" viewBox="0 0 64 64">
+      <path d="M32 6 l7.6 15.4 17 2.5 -12.3 12 2.9 16.9 L32 44.8 16.8 52.8l2.9-16.9 -12.3-12 17-2.5z" fill="#f5b72e" stroke="#e09a00" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="26" cy="30" r="2" fill="#3a2530"/><circle cx="38" cy="30" r="2" fill="#3a2530"/>
+      <path d="M28 36 Q32 40 36 36" stroke="#3a2530" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="22" cy="35" r="2.4" fill="#ff9aa2"/><circle cx="42" cy="35" r="2.4" fill="#ff9aa2"/>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><svg class="logo" style="" aria-hidden="true"><use href="#tree"/></svg><div><b>KOR 401 단어 연습</b><small>🎄 Fourth-Level Korean · Holiday Vocabulary Practice ❄️</small></div></div>
+      <nav class="tabs" id="tabs">
+        <button class="tab on" data-m="cards">🎁 카드</button>
+        <button class="tab" data-m="learn">⭐ 학습</button>
+        <button class="tab" data-m="match">🧦 매칭</button>
+        <button class="tab" data-m="list">📜 단어 목록</button>
+      </nav>
+    </div>
+    <div class="bar">
+      <div class="chips" id="lessons"></div>
+      <select id="dir" title="문제 방향 / Direction">
+        <option value="ko-en">한국어 → English</option>
+        <option value="en-ko">English → 한국어</option>
+        <option value="def-ko">한국어 뜻풀이 → 단어</option>
+      </select>
+      <label><input type="checkbox" id="starOnly"> ★ 표시한 단어만</label>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div class="lights"><svg viewBox="0 0 2400 30" preserveAspectRatio="xMinYMin slice"><path d="M0 6 Q30 14 60 6 T120 6 T180 6 T240 6 T300 6 T360 6 T420 6 T480 6 T540 6 T600 6 T660 6 T720 6 T780 6 T840 6 T900 6 T960 6 T1020 6 T1080 6 T1140 6 T1200 6 T1260 6 T1320 6 T1380 6 T1440 6 T1500 6 T1560 6 T1620 6 T1680 6 T1740 6 T1800 6 T1860 6 T1920 6 T1980 6 T2040 6 T2100 6 T2160 6 T2220 6 T2280 6 T2340 6 T2400 6" stroke="#3a2530" stroke-width="2" fill="none"/><path d="M30 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.0s" cx="30" cy="17" rx="5" ry="8" fill="#e8424f"/><path d="M90 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.3s" cx="90" cy="21" rx="5" ry="8" fill="#f5b72e"/><path d="M150 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.6s" cx="150" cy="17" rx="5" ry="8" fill="#4a9bef"/><path d="M210 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.9s" cx="210" cy="21" rx="5" ry="8" fill="#ff7fa8"/><path d="M270 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:1.2s" cx="270" cy="17" rx="5" ry="8" fill="#9b6bdf"/><path d="M330 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.0s" cx="330" cy="21" rx="5" ry="8" fill="#ffffff"/><path d="M390 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.3s" cx="390" cy="17" rx="5" ry="8" fill="#e8424f"/><path d="M450 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.6s" cx="450" cy="21" rx="5" ry="8" fill="#f5b72e"/><path d="M510 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.9s" cx="510" cy="17" rx="5" ry="8" fill="#4a9bef"/><path d="M570 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:1.2s" cx="570" cy="21" rx="5" ry="8" fill="#ff7fa8"/><path d="M630 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.0s" cx="630" cy="17" rx="5" ry="8" fill="#9b6bdf"/><path d="M690 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.3s" cx="690" cy="21" rx="5" ry="8" fill="#ffffff"/><path d="M750 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.6s" cx="750" cy="17" rx="5" ry="8" fill="#e8424f"/><path d="M810 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.9s" cx="810" cy="21" rx="5" ry="8" fill="#f5b72e"/><path d="M870 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:1.2s" cx="870" cy="17" rx="5" ry="8" fill="#4a9bef"/><path d="M930 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.0s" cx="930" cy="21" rx="5" ry="8" fill="#ff7fa8"/><path d="M990 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.3s" cx="990" cy="17" rx="5" ry="8" fill="#9b6bdf"/><path d="M1050 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.6s" cx="1050" cy="21" rx="5" ry="8" fill="#ffffff"/><path d="M1110 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.9s" cx="1110" cy="17" rx="5" ry="8" fill="#e8424f"/><path d="M1170 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:1.2s" cx="1170" cy="21" rx="5" ry="8" fill="#f5b72e"/><path d="M1230 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.0s" cx="1230" cy="17" rx="5" ry="8" fill="#4a9bef"/><path d="M1290 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.3s" cx="1290" cy="21" rx="5" ry="8" fill="#ff7fa8"/><path d="M1350 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.6s" cx="1350" cy="17" rx="5" ry="8" fill="#9b6bdf"/><path d="M1410 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.9s" cx="1410" cy="21" rx="5" ry="8" fill="#ffffff"/><path d="M1470 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:1.2s" cx="1470" cy="17" rx="5" ry="8" fill="#e8424f"/><path d="M1530 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.0s" cx="1530" cy="21" rx="5" ry="8" fill="#f5b72e"/><path d="M1590 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.3s" cx="1590" cy="17" rx="5" ry="8" fill="#4a9bef"/><path d="M1650 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.6s" cx="1650" cy="21" rx="5" ry="8" fill="#ff7fa8"/><path d="M1710 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.9s" cx="1710" cy="17" rx="5" ry="8" fill="#9b6bdf"/><path d="M1770 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:1.2s" cx="1770" cy="21" rx="5" ry="8" fill="#ffffff"/><path d="M1830 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.0s" cx="1830" cy="17" rx="5" ry="8" fill="#e8424f"/><path d="M1890 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.3s" cx="1890" cy="21" rx="5" ry="8" fill="#f5b72e"/><path d="M1950 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.6s" cx="1950" cy="17" rx="5" ry="8" fill="#4a9bef"/><path d="M2010 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.9s" cx="2010" cy="21" rx="5" ry="8" fill="#ff7fa8"/><path d="M2070 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:1.2s" cx="2070" cy="17" rx="5" ry="8" fill="#9b6bdf"/><path d="M2130 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.0s" cx="2130" cy="21" rx="5" ry="8" fill="#ffffff"/><path d="M2190 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.3s" cx="2190" cy="17" rx="5" ry="8" fill="#e8424f"/><path d="M2250 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.6s" cx="2250" cy="21" rx="5" ry="8" fill="#f5b72e"/><path d="M2310 6 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:0.9s" cx="2310" cy="17" rx="5" ry="8" fill="#4a9bef"/><path d="M2370 10 v5" stroke="#3a2530" stroke-width="2"/><ellipse class="bulb" style="animation-delay:1.2s" cx="2370" cy="21" rx="5" ry="8" fill="#ff7fa8"/></svg></div>
+</header>
+<div class="snow" id="snow"></div>
+<svg class="side l" style="height:150px" aria-hidden="true"><use href="#snowman"/></svg>
+<svg class="side r" style="height:170px" aria-hidden="true"><use href="#tree"/></svg>
+<main class="wrap" id="app"></main>
+<footer><div class="row"><svg class="" style="" aria-hidden="true"><use href="#gift"/></svg><svg class="" style="" aria-hidden="true"><use href="#ornament"/></svg><svg class="" style="" aria-hidden="true"><use href="#cane"/></svg><svg class="" style="" aria-hidden="true"><use href="#ginger"/></svg><svg class="" style="" aria-hidden="true"><use href="#star"/></svg><svg class="" style="" aria-hidden="true"><use href="#snowman"/></svg></div>
+즐거운 연말 보내세요! Happy Holidays! 🎅 · 단어 출처: KOR 401 Lesson Vocab Lists · 진행 기록은 이 브라우저에만 저장됩니다</footer>
+
+<script>
+const VOCAB = [{"l": "L1", "ko": "매력", "en": "attraction; charm", "def_": "사람의 마음을 끄는 힘"}, {"l": "L1", "ko": "주목하다", "en": "to pay attention", "def_": "관심을 집중하다"}, {"l": "L1", "ko": "수상하다", "en": "to be awarded", "def_": "상을 받다"}, {"l": "L1", "ko": "극찬하다", "en": "to highly praise", "def_": "크게 칭찬하다"}, {"l": "L1", "ko": "휴양지", "en": "vacation spot; resort", "def_": "쉬면서 피로를 풀기 좋은 곳"}, {"l": "L1", "ko": "추천하다", "en": "to recommend", "def_": "좋다고 생각하는 것을 소개하다"}, {"l": "L1", "ko": "활기", "en": "vitality", "def_": "힘이 있고 밝은 기운"}, {"l": "L1", "ko": "재탄생", "en": "rebirth", "def_": "새로운 모습으로 다시 태어남"}, {"l": "L1", "ko": "친화적(인)", "en": "friendly; -friendly (e.g., eco-friendly)", "def_": "서로 잘 어울리고 사이좋게 지냄"}, {"l": "L1", "ko": "심지어", "en": "even, what was more/worse", "def_": "더욱 심해져 나중에는; 예상하지 못한 것까지도"}, {"l": "L1", "ko": "갖추다", "en": "to be equipped; to have", "def_": "필요한 것을 준비해서 가지다"}, {"l": "L1", "ko": "단언컨대", "en": "I bet; I swear", "def_": "자신 있게 확실히 말하면"}, {"l": "L1", "ko": "조명", "en": "lighting", "def_": "어두운 것을 밝게 하는 빛이나 장치"}, {"l": "L1", "ko": "이민", "en": "immigration; emigration", "def_": "자기 나라를 떠나 다른 나라로 이사함"}, {"l": "L1", "ko": "금융", "en": "finance", "def_": "돈을 빌리고 투자하고 관리하는 일"}, {"l": "L1", "ko": "신뢰", "en": "trust", "def_": "믿고 의지하는 마음"}, {"l": "L1", "ko": "반영되다", "en": "to be reflected", "def_": "어떤 내용이나 생각이 결과에 들어가 나타나다"}, {"l": "L1", "ko": "국민성", "en": "national character", "def_": "한 나라 사람들에게 공통적으로 나타나는 특성"}, {"l": "L1", "ko": "돌리다", "en": "to pass around", "def_": "여러 사람에게 차례로 주다"}, {"l": "L1", "ko": "그다지", "en": "not really", "def_": "그렇게 까지, 그렇게 많이"}, {"l": "L1", "ko": "사용률", "en": "usage rate", "def_": "어떤 것을 사용하는 정도나 비율"}, {"l": "L1", "ko": "연간", "en": "yearly", "def_": "한 해 동안"}, {"l": "L1", "ko": "횟수", "en": "number of times", "def_": "어떤 일을 몇 번 했는지 나타내는 수"}, {"l": "L1", "ko": "기록하다", "en": "to record", "def_": "어떤 내용을 나중에 알 수 있도록 남기다"}, {"l": "L1", "ko": "보도하다", "en": "to report; to broadcast", "def_": "뉴스로 어떤 사실을 알리다"}, {"l": "L1", "ko": "해소하다", "en": "to relieve", "def_": "문제나 좋지 않은 상태를 없애거나 해결하다"}, {"l": "L1", "ko": "특이하다", "en": "to be unique", "def_": "보통과 다르거나 특별하다"}, {"l": "L1", "ko": "혁신적(인)", "en": "innovative", "def_": "이전과 다르게 새롭고 발전된"}, {"l": "L1", "ko": "저렴하다", "en": "inexpensive", "def_": "물건의 값이 싸다"}, {"l": "L1", "ko": "현상", "en": "phenomenon", "def_": "어떤 일이 나타나는 모습이나 상태"}, {"l": "L1", "ko": "다수", "en": "many", "def_": "많은 수의 사람이나 것"}, {"l": "L3", "ko": "무형", "en": "intangible", "def_": "눈에 보이는 형태가 없음"}, {"l": "L3", "ko": "교류", "en": "exchange; interaction", "def_": "서로 영향을 주고받음"}, {"l": "L3", "ko": "재창조", "en": "recreation; reinvention", "def_": "이미 있는 것을 새롭게 다시 만듦"}, {"l": "L3", "ko": "전승", "en": "transmission", "def_": "문화나 전통을 다음 세대에 물려줌"}, {"l": "L3", "ko": "원천", "en": "source; origin", "def_": "어떤 것이 시작되거나 나오는 곳"}, {"l": "L3", "ko": "도모하다", "en": "to promote; to seek", "def_": "어떤 일을 이루기 위해 방법을 찾거나 계획하다"}, {"l": "L3", "ko": "소리꾼", "en": "traditional Korean singer", "def_": "판소리나 민요 같은 전통 노래를 부르는 사람"}, {"l": "L3", "ko": "구연하다", "en": "to narrate; to tell a story", "def_": "여러 사람 앞에서 이야기를 말로 들려주다"}, {"l": "L3", "ko": "청중", "en": "audience", "def_": "강연이나 음악을 듣는 사람들"}, {"l": "L3", "ko": "충", "en": "loyalty", "def_": "나라나 왕에게 충성하는 마음"}, {"l": "L3", "ko": "효", "en": "filial piety", "def_": "부모를 사랑하고 잘 모시는 것"}, {"l": "L3", "ko": "의리", "en": "faithfulness; loyalty", "def_": "사람 사이에서 믿음을 지키고 해야 할 일을 하는 것"}, {"l": "L3", "ko": "생생하다", "en": "to be vivid", "def_": "눈앞에서 보는 것처럼 아주 뚜렷하다"}, {"l": "L3", "ko": "대변하다", "en": "to speak for; to represent", "def_": "다른 사람 대신 생각이나 의견을 말하다"}, {"l": "L3", "ko": "피지배층", "en": "ruled class; subordinate class", "def_": "다른 사람이나 집단의 지배를 받는 사람들"}, {"l": "L3", "ko": "조절하다", "en": "to regulate; control; adjust", "def_": "어떤 것을 알맞게 맞추다"}, {"l": "L3", "ko": "통합", "en": "integration; unification", "def_": "여러 개를 하나로 합침"}, {"l": "L3", "ko": "유사하다", "en": "to be similar; alike", "def_": "서로 비슷하다"}, {"l": "L3", "ko": "후렴", "en": "chorus; refrain", "def_": "노래에서 반복해서 부르는 부분"}, {"l": "L3", "ko": "간헐적", "en": "intermittent; sporadic", "def_": "계속되지 않고 가끔씩 반복되는"}, {"l": "L3", "ko": "애창", "en": "love to sing", "def_": "어떤 노래를 좋아해서 자주 부름"}, {"l": "L3", "ko": "거주", "en": "residence", "def_": "일정한 곳에서 사는 것"}, {"l": "L3", "ko": "거듭하다", "en": "to repeat", "def_": "같은 일을 여러 번 하다"}, {"l": "L3", "ko": "풍요", "en": "abundance", "def_": "필요한 것이 많고 넉넉함"}, {"l": "L3", "ko": "잠수", "en": "diving; submergence", "def_": "물속으로 들어가거나 물속에 있음"}, {"l": "L3", "ko": "산소", "en": "oxygen", "def_": "사람이나 동물이 숨을 쉬는 데 필요한 기체"}, {"l": "L3", "ko": "장치", "en": "device; equipment", "def_": "어떤 일을 하기 위해 만든 기계나 도구"}, {"l": "L3", "ko": "서식처", "en": "habitat", "def_": "동물이나 식물이 사는 곳"}, {"l": "L3", "ko": "채집하다", "en": "to collect; to gather", "def_": "자연에서 필요한 것을 찾아 모으다"}, {"l": "L3", "ko": "인식을 제고하다", "en": "to raise awareness", "def_": "어떤 것에 대해 사람들이 더 잘 알거나 중요하게 생각하도록 하다"}, {"l": "L4", "ko": "공익광고", "en": "Public Service Announcements / (PSA)", "def_": "공공의 이익을 위한 광고; / 사회에 도움이 되는 메시지를 전달하는 광고"}, {"l": "L4", "ko": "초창기", "en": "early days; initial stage", "def_": "어떤 일이 처음 시작된 시기"}, {"l": "L4", "ko": "막연하다", "en": "to be vague; unclear", "def_": "생각이나 계획이 구체적이지 않고 분명하지 않다"}, {"l": "L4", "ko": "광범위하다", "en": "to be extensive; wide-ranging", "def_": "범위가 매우 넓다"}, {"l": "L4", "ko": "옮겨다 놓다", "en": "to move and place it elsewhere", "def_": "다른 장소로 가져가서 놓다"}, {"l": "L4", "ko": "계도적인", "en": "educational; awareness-raising;", "def_": "사람들에게 올바른 행동과 생각을 가르치는"}, {"l": "L4", "ko": "응당 당연하다", "en": "as a matter of course; to be natural; to be expected", "def_": "당연히 그래야 하고, 그렇게 되는 것이 이상하지 않다"}, {"l": "L4", "ko": "물가 안정", "en": "price stability", "def_": "물건의 가격이 크게 오르거나 내리지 않는 상태"}, {"l": "L4", "ko": "간첩 신고", "en": "reporting spies", "def_": "간첩으로 의심되는 사람을 신고하는 것"}, {"l": "L4", "ko": "청결", "en": "cleanliness; hygiene", "def_": "깨끗하고 더럽지 않은 상태"}, {"l": "L4", "ko": "단골로 등장하다", "en": "to appear regularly; to be a recurring feature", "def_": "어떤 것이 반복적으로 자주 나오다"}, {"l": "L4", "ko": "탈선", "en": "delinquency; deviation", "def_": "올바른 행동이나 사회적 규칙에서 벗어나는 것"}, {"l": "L4", "ko": "헌혈", "en": "blood donation", "def_": "다른 사람을 위해 자신의 피를 기부하는 것"}, {"l": "L4", "ko": "구체적이다", "en": "to be specific; concrete; detailed", "def_": "내용이 분명하고 자세하다"}, {"l": "L4", "ko": "양성평등", "en": "gender equality", "def_": "성별에 관계없이 동등한 권리와 기회를 가지는 것"}, {"l": "L4", "ko": "이미지 실추", "en": "damage to image or reputation", "def_": "좋은 인식이나 평가가 나빠지는 것"}, {"l": "L4", "ko": "비중 있다", "en": "to carry weight; to be significant", "def_": "어떤 것의 중요성이나 차지하는 부분이 크다"}, {"l": "L4", "ko": "화해", "en": "reconciliation; making peace", "def_": "갈등을 풀고 다시 좋은 관계가 되는 것"}, {"l": "L4", "ko": "안보 의식", "en": "awareness of national security", "def_": "국가의 안전을 지키는 것이 중요하다는 생각"}, {"l": "L4", "ko": "무관하지 않다", "en": "not unrelated; to be connected", "def_": "어떤 일과 관계가 있다"}, {"l": "L4", "ko": "촌철살인", "en": "a sharp, powerful statement", "def_": "짧지만 핵심을 정확하게 찌르는 말"}, {"l": "L4", "ko": "함축적이다", "en": "implicit; suggestive; condensed", "def_": "짧은 표현 속에 많은 의미를 담고 있다"}, {"l": "L4", "ko": "삭막하다", "en": "bleak; desolate; cold; harsh", "def_": "분위기가 차갑고 정이나 따뜻함이 없다"}, {"l": "L4", "ko": "고스란히 반영되다", "en": "to be fully reflected", "def_": "어떤 모습이나 상황이 그대로 드러나다"}, {"l": "L4", "ko": "멸시", "en": "contempt; scorn", "def_": "다른 사람을 낮게 보고 무시하는 것"}, {"l": "L4", "ko": "일회용품", "en": "disposable, single-use items", "def_": "한 번 사용하고 버리는 물건"}, {"l": "L4", "ko": "산업화의 이면", "en": "the hidden side of industrialization", "def_": "산업화 뒤에 숨겨진 문제나 부정적인 모습"}, {"l": "L4", "ko": "야기되다", "en": "to be caused; to be brought about", "def_": "어떤 일이나 문제가 일어나게 되다"}, {"l": "L4", "ko": "비속어", "en": "vulgar language; slang", "def_": "품위가 없거나 거칠고 저속한 말"}, {"l": "L4", "ko": "저작권 보호", "en": "copyright protection", "def_": "창작물에 대한 창작자의 권리를 지키는 것"}, {"l": "L5", "ko": "입원하다", "en": "to be hospitalized", "def_": "병원에 들어가서 지내면서 치료를 받다"}, {"l": "L5", "ko": "점잖다", "en": "to be gentle, well-mannered, decent", "def_": "말이나 행동이 품격 있고 예의 바르다"}, {"l": "L5", "ko": "산뜻하다", "en": "to be fresh, neat", "def_": "깨끗하고 시원한 느낌이 들다"}, {"l": "L5", "ko": "신이 나다", "en": "to be excited; elated", "def_": "기분이 아주 좋아서 즐겁고 흥이 나다"}, {"l": "L5", "ko": "도마", "en": "chopping board", "def_": "칼로 음식을 썰 때 밑에 놓는 판"}, {"l": "L5", "ko": "기운", "en": "energy; strength", "def_": "몸이나 마음을 움직이는 힘"}, {"l": "L5", "ko": "잔디", "en": "grass; turf", "def_": "땅을 덮으며 나는 짧은 풀"}, {"l": "L5", "ko": "밟다", "en": "to step on", "def_": "발을 어떤 것 위에 올려놓거나 누르다"}, {"l": "L5", "ko": "보드랍다", "en": "to be soft; smooth", "def_": "만졌을 때 부드럽고 거친 느낌이 없다"}, {"l": "L5", "ko": "곱다 (고운)", "en": "to be fine; beautiful", "def_": "만져 보는 느낌이 보드랍고 가루가 아주 잘다"}, {"l": "L5", "ko": "남", "en": "other person/people", "def_": "자기 이외의 다른 사람"}, {"l": "L5", "ko": "수수하다", "en": "to be plain; ordinary-looking", "def_": "꾸밈이 없고 평범하며 자연스럽다"}, {"l": "L5", "ko": "바라보다", "en": "to look at; to gaze at", "def_": "어떤 대상을 눈으로 가만히 보다"}, {"l": "L5", "ko": "여인", "en": "woman", "def_": "어른 여자 (문학적)"}, {"l": "L5", "ko": "빛", "en": "light", "def_": "사물을 볼 수 있게 밝게 하는 것"}, {"l": "L5", "ko": "골짜기", "en": "valley", "def_": "산과 산 사이에 길고 낮게 들어간 곳"}, {"l": "L5", "ko": "찬란하다", "en": "to be brilliant; radiant", "def_": "빛이 매우 밝고 아름답다"}, {"l": "L5", "ko": "걸음", "en": "step; pace", "def_": "걷는 동작이나 걷는 속도"}, {"l": "L5", "ko": "황홀하다", "en": "to be fascinating; entrancing", "def_": "너무 아름답거나 좋아서 마음이 완전히 빠져들다"}, {"l": "L5", "ko": "진주", "en": "pearl", "def_": "조개 속에서 만들어지는 둥글고 빛나는 보석"}, {"l": "L5", "ko": "희끗희끗한", "en": "to be grizzled", "def_": "흰 것이 여기저기 조금씩 섞여 있는"}, {"l": "L5", "ko": "시냇물", "en": "brook, stream", "def_": "작은 개울에 흐르는 물"}, {"l": "L5", "ko": "가슴이 뛰다", "en": "to be breathtaking; thrilling", "def_": "흥분하거나 긴장해서 심장이 빠르게 뛰다"}, {"l": "L5", "ko": "발을 멈추다", "en": "to stop walking", "def_": "걷다가 멈추다"}, {"l": "L5", "ko": "귓속말", "en": "whisper", "def_": "귀에 입을 대고 소곤거리는 말"}, {"l": "L5", "ko": "냄새가 풍기다", "en": "to give off a smell", "def_": "냄새가 나다, 냄새가 주변으로 퍼지다"}, {"l": "L5", "ko": "향기", "en": "fragrance; scent", "def_": "꽃이나 향수에서 나는 좋은 냄새"}, {"l": "L5", "ko": "외투", "en": "coat; overcoat", "def_": "추위를 막기 위해 다른 옷 위에 입는 옷"}, {"l": "L5", "ko": "강변", "en": "riverside", "def_": "강의 가장자리나 강 가까이에 있는 땅"}, {"l": "L5", "ko": "핥다", "en": "to lick", "def_": "혀가 어떤 것에 대고 움직이다"}, {"l": "L6", "ko": "동창", "en": "old classmate", "def_": "같은 학교에서 공부를 한 사이"}, {"l": "L6", "ko": "주고받다", "en": "to exchange", "def_": "서로 주기도 하고 받기도 하다"}, {"l": "L6", "ko": "은퇴하다", "en": "to retire", "def_": "직장을 떠나 사회 활동을 하지 않고 지내다"}, {"l": "L6", "ko": "타령", "en": "continuously talking about something; traditional ballad", "def_": "어떤 생각을 말이나 소리로 자꾸 반복하는 것"}, {"l": "L6", "ko": "밥심을 발휘하다", "en": "to work fueled by a good meal", "def_": "밥을 먹고 생긴 힘으로 재능이나 능력을 나타내다"}, {"l": "L6", "ko": "밥값을 하다", "en": "to pull one’s weight", "def_": "사람이 제 역할을 하다"}, {"l": "L6", "ko": "밥이 넘어가다", "en": "to get food down; be able to eat", "def_": "편안하게 밥을 먹을 수 있다"}, {"l": "L6", "ko": "밥줄", "en": "source of income; means of making a living", "def_": "돈을 벌어 먹고 살 수 있는 방법이나 수단"}, {"l": "L6", "ko": "뒤죽박죽", "en": "mishmash; all mixed up", "def_": "여럿이 막 뒤섞여 엉망이 된 모양"}, {"l": "L6", "ko": "급기야", "en": "at last; after all; eventually", "def_": "마지막에 가서는"}, {"l": "L6", "ko": "앞길", "en": "the road ahead; one’s future; one’s own affairs", "def_": "앞으로 가야 할 길; 미래"}, {"l": "L6", "ko": "찬밥 더운밥 가리다", "en": "to be picky/choosy about one’s option", "def_": "어려운 형편에 있으면서 배부른 행동을 하다"}, {"l": "L6", "ko": "고약하다", "en": "to be bad; nasty; mean", "def_": "맛, 냄새, 성격, 언행 등이 나쁘고 사납다"}, {"l": "L6", "ko": "밥 먹듯 하다", "en": "to do something all the time", "def_": "어떤 행동을 자주, 습관적으로 하다"}, {"l": "L6", "ko": "밥맛(이) 없다", "en": "1) to be obnoxious 2) to have no appetite", "def_": "입맛이 없어서 음식을 먹고 싶지 않다 / 사람이나 행동이 매우 싫고 불쾌하다"}, {"l": "L6", "ko": "먹튀", "en": "eat and run", "def_": "이익만 챙기고 책임지지 않고 도망가는 것"}, {"l": "L6", "ko": "보람 있다", "en": "to be rewarding", "def_": "어떤 일이 뿌듯하고 만족스럽다"}, {"l": "L6", "ko": "비루하다", "en": "to be pitiable; contemptible", "def_": "행동이나 성질이 초라하고 더럽다"}, {"l": "L6", "ko": "밥벌이", "en": "means of living", "def_": "먹고 살기 위해 하는 일"}, {"l": "L6", "ko": "(삶이) 팍팍하다", "en": "to be dry and tough", "def_": "삶의 여유가 없고 힘들다"}, {"l": "L6", "ko": "역대급", "en": "the first and the best", "def_": "지금까지 있었던 것들 중에서 최고 수준"}, {"l": "L6", "ko": "툭 던지다", "en": "to flip; throw", "def_": "말이나 물건을 가볍게 별생각 없이 던지다"}, {"l": "L6", "ko": "역설적이다", "en": "to be paradoxical", "def_": "모순 같아 보이지만 그 안에 의미나 진실이 있다"}, {"l": "L6", "ko": "식구", "en": "family", "def_": "한집에서 함께 살며 생활하는 가족"}, {"l": "L6", "ko": "촌스럽다", "en": "to be countrified; to be unsophisticated", "def_": "낡거나 유행에 뒤떨어진 느낌이 있다"}, {"l": "L6", "ko": "정답다", "en": "to be friendly; affectionate", "def_": "따뜻한 정이나 친근한 느낌이 있다"}, {"l": "L6", "ko": "짓다", "en": "to make (rice; name; house)", "def_": "재료를 들여 밥, 옷, 집을 만들다"}, {"l": "L6", "ko": "정성", "en": "sincere care", "def_": "모든 힘을 다 하려는 착하고 성실한 마음"}, {"l": "L6", "ko": "뜸을 들이다", "en": "to allow boiled rice to settle by its own heat; to hesitate", "def_": "일이 잘 이루어지도록 충분히 기다리다; 말과 행동을 주저하다"}, {"l": "L6", "ko": "집밥", "en": "home-cooked meal", "def_": "집에서 직접 만들어 먹는 밥"}];
+VOCAB.forEach((v,i)=>v.id=v.l+'-'+i);
+const LESSONS = [...new Set(VOCAB.map(v=>v.l))];
+const LNAME = {L1:'1과',L2:'2과',L3:'3과',L4:'4과',L5:'5과',L6:'6과'};
+
+const ART=(id,cls='',st='')=>`<svg class="${cls}" style="${st}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const ARTS=['gift','ornament','cane','ginger','star','snowman','tree'];
+const pickArt=i=>ARTS[((i%ARTS.length)+ARTS.length)%ARTS.length];
+const store = {
+  get(k,d){try{return JSON.parse(localStorage.getItem('k401fc.'+k))??d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('k401fc.'+k,JSON.stringify(v))}catch(e){}}
+};
+const S = {
+  mode:'cards',
+  lessons:new Set(store.get('lessons',[LESSONS[LESSONS.length-1]])),
+  dir:store.get('dir','ko-en'),
+  starOnly:false,
+  stars:new Set(store.get('stars',[])),
+};
+const $ = s=>document.querySelector(s);
+const app = $('#app');
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function deck(){
+  let d = VOCAB.filter(v=>S.lessons.has(v.l));
+  if(S.starOnly) d = d.filter(v=>S.stars.has(v.id));
+  return d;
+}
+
+// prompt / answer per direction
+function front(v){
+  if(S.dir==='en-ko') return {html:`<div class="mid">${esc(v.en)}</div>`};
+  if(S.dir==='def-ko') return {html:`<div class="mid">${esc(v.def_)}</div>`};
+  return {html:`<div class="big">${esc(v.ko)}</div>`};
+}
+function back(v){
+  if(S.dir==='ko-en') return {html:`<div class="mid">${esc(v.en)}</div><div class="def">${esc(v.def_)}</div>`};
+  return {html:`<div class="big">${esc(v.ko)}</div><div class="def">${esc(S.dir==='en-ko'?v.def_:v.en)}</div>`};
+}
+const answerText = v => S.dir==='ko-en' ? v.en : v.ko;
+const promptText = v => S.dir==='ko-en' ? v.ko : S.dir==='en-ko' ? v.en : v.def_;
+
+/* ---------------- toolbar ---------------- */
+function renderBar(){
+  $('#lessons').innerHTML = `<button class="chip ${S.lessons.size===LESSONS.length?'on':''}" data-l="all">전체</button>` +
+    LESSONS.map(l=>`<button class="chip ${S.lessons.has(l)&&S.lessons.size!==LESSONS.length?'on':''}" data-l="${l}">${LNAME[l]||l}</button>`).join('');
+  $('#dir').value=S.dir;
+  $('#count').textContent = deck().length+'개 단어';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===S.mode));
+}
+$('#lessons').onclick=e=>{
+  const l=e.target.dataset.l;if(!l)return;
+  if(l==='all') S.lessons=new Set(LESSONS);
+  else if(S.lessons.size===LESSONS.length) S.lessons=new Set([l]);
+  else if(S.lessons.has(l)){ if(S.lessons.size>1) S.lessons.delete(l); }
+  else S.lessons.add(l);
+  store.set('lessons',[...S.lessons]);refresh();
+};
+$('#dir').onchange=e=>{S.dir=e.target.value;store.set('dir',S.dir);refresh()};
+$('#starOnly').onchange=e=>{S.starOnly=e.target.checked;refresh()};
+$('#tabs').onclick=e=>{const m=e.target.closest('.tab')?.dataset.m;if(m){S.mode=m;refresh()}};
+
+function refresh(){renderBar();stopTimer();({cards:Cards,learn:Learn,match:Match,list:List})[S.mode]()}
+function empty(){app.innerHTML=`<div class="panel done">${ART('snowman','art')}<h2>단어가 없어요</h2><p>과를 고르거나 ★ 필터를 꺼 주세요.</p></div>`}
+
+/* ---------------- 1. flip cards ---------------- */
+let C={};
+function Cards(){
+  const d=deck(); if(!d.length) return empty();
+  C={order:d,i:0,flipped:false,known:new Set(),unknown:new Set()};
+  drawCard();
+}
+function drawCard(){
+  const v=C.order[C.i]; if(!v) return cardsDone();
+  const f=front(v), b=back(v);
+  app.innerHTML=`
+  <div class="scene" id="scene"><div class="flip ${C.flipped?'back':''}" id="flip">
+    <div class="face a">${ART(pickArt(C.i),'deco tl')}${ART(pickArt(C.i+3),'deco br')}${f.html}<span class="hint">클릭하거나 스페이스바를 눌러 뒤집기</span></div>
+    <div class="face b">${ART(pickArt(C.i+1),'deco tl')}${ART(pickArt(C.i+5),'deco br')}${b.html}</div>
+  </div></div>
+  <div class="ctrl">
+    <button class="iconbtn" id="prev" title="이전 (←)">←</button>
+    <span class="prog">${C.i+1} / ${C.order.length}</span>
+    <button class="iconbtn" id="next" title="다음 (→)">→</button>
+    <button class="iconbtn star ${S.stars.has(v.id)?'on':''}" id="st" title="★ 표시">★</button>
+    <button class="iconbtn" id="shuf" title="섞기">🔀</button>
+  </div>
+  <div class="sort"><button class="btn u" id="u">✗ 아직 몰라요</button><button class="btn k" id="k">✓ 알아요</button></div>
+  <div class="tally"><span>알아요 ${C.known.size}</span><span>아직 몰라요 ${C.unknown.size}</span></div>
+  <div class="keys">키보드: 스페이스 = 뒤집기 · ← → = 이동 · 1 = 몰라요 · 2 = 알아요</div>`;
+  $('#scene').onclick=flipCard;
+  $('#prev').onclick=()=>{if(C.i>0){C.i--;C.flipped=false;drawCard()}};
+  $('#next').onclick=()=>{C.i++;C.flipped=false;drawCard()};
+  $('#st').onclick=()=>{toggleStar(v.id);drawCard()};
+  $('#shuf').onclick=()=>{C.order=shuffle(C.order);C.i=0;C.flipped=false;drawCard()};
+  $('#k').onclick=()=>mark(true); $('#u').onclick=()=>mark(false);
+}
+function flipCard(){C.flipped=!C.flipped;$('#flip').classList.toggle('back',C.flipped)}
+function mark(k){const v=C.order[C.i];(k?C.known:C.unknown).add(v.id);(k?C.unknown:C.known).delete(v.id);C.i++;C.flipped=false;drawCard()}
+function cardsDone(){
+  const un=C.order.filter(v=>C.unknown.has(v.id));
+  app.innerHTML=`<div class="panel done">${ART('gift','art')}<h2>🎉 한 바퀴 끝!</h2>
+  <p>알아요 <b>${C.known.size}</b> · 아직 몰라요 <b>${C.unknown.size}</b></p>
+  <div class="ctrl">${un.length?`<button class="btn" id="again">모르는 단어만 다시 (${un.length})</button>`:''}
+  <button class="btn ghost" id="restart">처음부터</button></div></div>`;
+  if(un.length) $('#again').onclick=()=>{C={order:shuffle(un),i:0,flipped:false,known:new Set(),unknown:new Set()};drawCard()};
+  $('#restart').onclick=Cards;
+}
+function toggleStar(id){S.stars.has(id)?S.stars.delete(id):S.stars.add(id);store.set('stars',[...S.stars])}
+
+/* ---------------- 2. learn (multiple choice) ---------------- */
+// each word must be answered correctly twice (once if correct on first try) – missed words come back later in the round
+let L={};
+function Learn(){
+  const d=deck(); if(d.length<4){ if(!d.length) return empty(); app.innerHTML=`<div class="panel done">${ART('snowman','art')}<h2>단어가 4개 이상 필요해요</h2></div>`; return; }
+  L={pool:d,queue:shuffle(d),need:Object.fromEntries(d.map(v=>[v.id,1])),missed:new Map(),done:0,total:d.length,locked:false};
+  drawQ();
+}
+function drawQ(){
+  if(!L.queue.length) return learnDone();
+  const v=L.queue[0];
+  const ans=answerText(v);
+  const distract=shuffle(L.pool.filter(x=>x.id!==v.id && answerText(x)!==ans)).slice(0,3);
+  // fall back to the whole list if the selected lessons are small
+  if(distract.length<3) distract.push(...shuffle(VOCAB.filter(x=>x.id!==v.id&&!distract.includes(x))).slice(0,3-distract.length));
+  const opts=shuffle([v,...distract]);
+  const pct=Math.round(L.done/L.total*100);
+  app.innerHTML=`<div class="panel">${ART(pickArt(L.done),'corner')}
+    <div class="qmeta"><span>${S.dir==='ko-en'?'뜻을 고르세요 · Choose the meaning':'알맞은 단어를 고르세요 · Choose the word'}</span><span>${L.done} / ${L.total} 완료</span></div>
+    <div class="meter"><i style="width:${pct}%"></i></div>
+    <div class="prompt ${S.dir==='ko-en'?'':'small'}">${esc(promptText(v))}</div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-id="${o.id}"><span class="n">${i+1}</span>${esc(answerText(o))}</button>`).join('')}</div>
+    <div class="feedback" id="fb"></div>
+    <div class="ctrl" style="justify-content:flex-end"><button class="btn" id="cont" style="display:none">계속 (Enter)</button></div>
+  </div>`;
+  L.locked=false;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(v,b));
+}
+function answer(v,btn){
+  if(L.locked)return; L.locked=true;
+  const ok=btn.dataset.id===v.id;
+  app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.id===v.id)b.classList.add('ok')});
+  const fb=$('#fb');
+  L.queue.shift();
+  if(ok){
+    btn.classList.add('ok');
+    L.need[v.id]--;
+    if(L.need[v.id]<=0){L.done++}
+    else L.queue.splice(Math.min(L.queue.length,3+Math.random()*4|0),0,v);
+    fb.className='feedback ok';fb.innerHTML=`정답! 🎄👏<span class="d">${esc(v.ko)} — ${esc(v.en)} · ${esc(v.def_)}</span>`;
+    setTimeout(()=>{if(L.locked)drawQ()},1100);
+  } else {
+    btn.classList.add('no');
+    L.missed.set(v.id,v);
+    L.need[v.id]=2; // must get it right twice more
+    L.queue.splice(Math.min(L.queue.length,3+Math.random()*3|0),0,v);
+    fb.className='feedback no';fb.innerHTML=`아쉬워요. 정답: ${esc(answerText(v))}<span class="d">${esc(v.ko)} — ${esc(v.en)} · ${esc(v.def_)}</span>`;
+    $('#cont').style.display='';$('#cont').onclick=drawQ;
+  }
+}
+function learnDone(){
+  const m=[...L.missed.values()];
+  app.innerHTML=`<div class="panel done">${ART('star','art')}<h2>🎉 학습 완료!</h2>
+  <p>${L.total}개 단어를 모두 맞혔어요. ${m.length?`틀렸던 단어 ${m.length}개:`:'한 번도 안 틀렸어요! 💯'}</p>
+  ${m.length?`<div class="missed">${m.map(v=>`<div><b>${esc(v.ko)}</b><span>${esc(v.en)}</span></div>`).join('')}</div>`:''}
+  <div class="ctrl">${m.length?`<button class="btn" id="star">틀린 단어 ★ 표시</button>`:''}<button class="btn ghost" id="again">다시 하기</button></div></div>`;
+  if(m.length) $('#star').onclick=e=>{m.forEach(v=>S.stars.add(v.id));store.set('stars',[...S.stars]);e.target.textContent='★ 표시했어요';e.target.disabled=true};
+  $('#again').onclick=Learn;
+}
+
+/* ---------------- 3. match ---------------- */
+let M={}, tick=null;
+function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+function bestKey(){return 'best.'+[...S.lessons].sort().join('+')+'.'+S.dir+(S.starOnly?'.star':'')}
+function Match(){
+  const d=deck(); if(d.length<2) return empty();
+  const n=Math.min(6,d.length);
+  const words=shuffle(d).slice(0,n);
+  const tiles=shuffle(words.flatMap(v=>[{id:v.id,side:'q',text:promptText(v)},{id:v.id,side:'a',text:answerText(v)}]));
+  M={tiles,sel:null,left:n,start:null,pen:0};
+  const best=store.get(bestKey(),null);
+  app.innerHTML=`<div class="mhead"><div><b>🧦 짝을 맞추세요</b> · Match the pairs<div class="best">${best?`최고 기록 ${best.toFixed(1)}초`:'첫 기록에 도전!'} · 틀리면 +1초</div></div>
+    <div class="timer" id="tm">0.0</div></div>
+    <div class="grid" id="grid">${tiles.map((t,i)=>`<div class="tile ${/[가-힣]/.test(t.text)&&t.text.length<12?'ko':''}" data-i="${i}">${esc(t.text)}</div>`).join('')}</div>
+    <div class="ctrl"><button class="btn ghost" id="new">새 게임</button></div>`;
+  $('#new').onclick=Match;
+  $('#grid').onclick=e=>{const el=e.target.closest('.tile');if(el)pick(el)};
+}
+function pick(el){
+  if(!M.start){M.start=performance.now();tick=setInterval(()=>{$('#tm')&&($('#tm').textContent=((performance.now()-M.start)/1000+M.pen).toFixed(1))},100)}
+  const t=M.tiles[el.dataset.i];
+  if(M.sel===el){el.classList.remove('sel');M.sel=null;return}
+  if(!M.sel){M.sel=el;el.classList.add('sel');return}
+  const s=M.tiles[M.sel.dataset.i];
+  if(s.id===t.id&&s.side!==t.side){
+    [el,M.sel].forEach(x=>{x.classList.remove('sel');x.classList.add('gone')});
+    M.sel=null; if(--M.left===0) matchDone();
+  } else {
+    const a=M.sel; M.sel=null; M.pen+=1;
+    [a,el].forEach(x=>{x.classList.remove('sel');x.classList.add('wrong')});
+    setTimeout(()=>[a,el].forEach(x=>x.classList.remove('wrong')),400);
+  }
+}
+function matchDone(){
+  stopTimer();
+  const t=(performance.now()-M.start)/1000+M.pen;
+  const k=bestKey(), best=store.get(k,null), rec=!best||t<best;
+  if(rec) store.set(k,t);
+  app.innerHTML=`<div class="panel done">${ART(rec?'tree':'snowman','art')}<h2>${rec?'🏆 신기록!':'✅ 완료!'}</h2>
+    <p style="font-size:30px;font-weight:800;margin:8px 0">${t.toFixed(1)}초</p>
+    <p class="best">${rec&&best?`이전 기록 ${best.toFixed(1)}초`:best?`최고 기록 ${best.toFixed(1)}초`:''}</p>
+    <div class="ctrl"><button class="btn" id="again">한 번 더</button></div></div>`;
+  $('#again').onclick=Match;
+}
+
+/* ---------------- 4. list ---------------- */
+function List(){
+  const d=deck(); if(!d.length) return empty();
+  const COLS={
+    ko:{h:'단어',c:v=>`<td class="k">${esc(v.ko)}</td>`},
+    en:{h:'English',c:v=>`<td>${esc(v.en)}</td>`},
+    def:{h:'한국어 뜻풀이',c:v=>`<td>${esc(v.def_)}</td>`},
+  };
+  const order={'ko-en':['ko','en','def'],'en-ko':['en','ko','def'],'def-ko':['def','ko','en']}[S.dir];
+  app.innerHTML=`<table><thead><tr><th></th>${order.map((k,i)=>`<th class="${i===2?'d':''}">${COLS[k].h}</th>`).join('')}</tr></thead><tbody>
+  ${d.map(v=>`<tr><td><button class="star ${S.stars.has(v.id)?'on':''}" data-id="${v.id}" title="★ 표시">★</button></td>
+    ${order.map((k,i)=>COLS[k].c(v).replace('<td','<td'+(i===2?' data-c="3"':''))).join('')}</tr>`).join('')}
+  </tbody></table>`;
+  app.querySelector('tbody').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    toggleStar(b.dataset.id);b.classList.toggle('on');renderBar();
+  };
+}
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  if(S.mode==='cards'&&C.order&&C.order[C.i]){
+    if(e.key===' '){e.preventDefault();flipCard()}
+    else if(e.key==='ArrowRight'){C.i++;C.flipped=false;drawCard()}
+    else if(e.key==='ArrowLeft'&&C.i>0){C.i--;C.flipped=false;drawCard()}
+    else if(e.key==='1')mark(false); else if(e.key==='2')mark(true);
+  } else if(S.mode==='learn'){
+    if(/^[1-4]$/.test(e.key)&&!L.locked){const b=app.querySelectorAll('.opt')[+e.key-1];b&&b.click()}
+    else if(e.key==='Enter'&&$('#cont')&&$('#cont').style.display!=='none')drawQ();
+  }
+});
+
+/* snowfall */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box=document.getElementById('snow'), n=innerWidth<640?14:26;
+  for(let i=0;i<n;i++){const f=document.createElement('i');f.textContent=Math.random()<.5?'❄':'•';
+    f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*14)+'px';f.style.opacity=.5+Math.random()*.5;
+    f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';box.appendChild(f)}
+})();
+refresh();
+</script>
+</body>
+</html>
